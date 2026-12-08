@@ -86,6 +86,9 @@ ls -l /etc/passwd /etc/shadow | tee -a "$REPORT"
 section "Hardening actions"
 
 if command -v ufw >/dev/null; then
+    sudo ufw default deny incoming
+    sudo ufw default allow outgoing
+    sudo ufw --force enable
     FW_ENABLED=$(sudo ufw status | grep -q "Status: active" && echo 1 || echo 0)
     log "Firewall (ufw) status checked."
     sudo ufw status verbose | tee -a "$REPORT"
